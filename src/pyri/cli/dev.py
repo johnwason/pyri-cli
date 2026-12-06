@@ -34,9 +34,11 @@ def dev_install_webui(args, argv2):
     webui_packages = _find_packages_with_keyword("pyri-webui-browser-package")
     assert len(webui_packages) > 0, "No webui packages found!"
 
-    from . import pyri_webui_install
-
-    pyri_webui_install.main(list(webui_packages.values()) + argv2)
+    # pyri-webui-install installs what the installed packages declare; the workspace's browser packages replace the
+    # declared ones with the same name. It runs in a new process, to see the packages --dev-install-runtime just
+    # installed.
+    subprocess.check_call([sys.executable, "-m", "pyri.webui_resources.install"]
+                          + [str(p) for p in webui_packages.values()] + argv2)
 
 def main(args, argv2):
 

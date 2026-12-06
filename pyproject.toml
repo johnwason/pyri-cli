@@ -18,12 +18,12 @@ classifiers = [
 
 dependencies = [
     'pyri-common',
+    'pyri-webui-resources',
     'RobotRaconteur',
     'setuptools',
     'pip',
     'pyyaml',
     'platformdirs',
-    'pkginfo'
 ]
 
 [project.optional-dependencies]
@@ -44,6 +44,3 @@ requires = [
     'setuptools',
     'toml',
 ]
-
-[tool.setuptools.package-data]
-'pyri.cli' = ['*.json']
