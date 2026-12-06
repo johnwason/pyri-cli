@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import json
 import os
-import appdirs
+import platformdirs
 import urllib.parse
 import pathlib
 import pkginfo
@@ -117,7 +117,7 @@ def get_webui_wheels_dir():
     if "PYRI_WEBUI_STATIC_DATA_DIR" in os.environ:
         static_data_dir = Path(os.environ["PYRI_WEBUI_STATIC_DATA_DIR"])
     else:
-        static_data_dir = Path(appdirs.user_data_dir(appname="pyri-webui-server", appauthor="pyri-project", roaming=False))
+        static_data_dir = Path(platformdirs.user_data_dir(appname="pyri-webui-server", appauthor="pyri-project", roaming=False))
 
     wheels_dir =  static_data_dir / "wheels"
     wheels_dir.mkdir(exist_ok=True,parents=True)

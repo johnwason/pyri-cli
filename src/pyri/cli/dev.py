@@ -2,7 +2,7 @@ import argparse
 import subprocess
 from pathlib import Path
 import sys
-import toml
+import tomllib
 
 def _find_packages_with_keyword(kwd):
     runtime_packages = dict()
@@ -11,8 +11,8 @@ def _find_packages_with_keyword(kwd):
     for d in cwd.iterdir():
         toml_path = d / "pyproject.toml"
         if (toml_path).is_file():
-            with open(toml_path, "r") as f:
-                py_toml = toml.load(f)
+            with open(toml_path, "rb") as f:
+                py_toml = tomllib.load(f)
 
             py_name = py_toml["project"]["name"]
             py_kwds = py_toml["project"]["keywords"]

@@ -21,9 +21,8 @@ dependencies = [
     'RobotRaconteur',
     'setuptools',
     'pip',
-    'toml',
     'pyyaml',
-    'appdirs',
+    'platformdirs',
     'pkginfo'
 ]
 
