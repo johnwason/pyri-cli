@@ -20,6 +20,11 @@ def test_dev_install_webui(monkeypatch, tmp_path):
         '[project]\nname = "pyri-x-browser"\nkeywords = ["pyri-webui-browser-package"]\n')
     (tmp_path / "pyri-x").mkdir()
     (tmp_path / "pyri-x" / "pyproject.toml").write_text('[project]\nname = "pyri-x"\nkeywords = []\n')
+    # A subfolder without keywords, or without a [project] table
+    (tmp_path / "other").mkdir()
+    (tmp_path / "other" / "pyproject.toml").write_text('[project]\nname = "other"\n')
+    (tmp_path / "tool-only").mkdir()
+    (tmp_path / "tool-only" / "pyproject.toml").write_text('[tool.x]\ny = 1\n')
     monkeypatch.chdir(tmp_path)
     calls = []
     monkeypatch.setattr(dev.subprocess, "check_call", lambda cmd: calls.append(cmd))

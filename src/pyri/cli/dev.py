@@ -14,8 +14,10 @@ def _find_packages_with_keyword(kwd):
             with open(toml_path, "rb") as f:
                 py_toml = tomllib.load(f)
 
-            py_name = py_toml["project"]["name"]
-            py_kwds = py_toml["project"]["keywords"]
+            project = py_toml.get("project", {})
+            py_name = project.get("name")
+            # Not every subfolder is a PyRI package (pyri-integration-tests, the training simulator, ...)
+            py_kwds = project.get("keywords", [])
 
             if kwd in py_kwds:
                 runtime_packages[py_name] = d
