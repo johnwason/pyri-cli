@@ -28,7 +28,7 @@ jobs:
       run: |
         # The same branch from the same owner if it exists (so a branch is tested with the matching branches of the
         # other packages), otherwise the default branch of pyri-project
-        for dep in pyri-common; do
+        for dep in pyri-common pyri-webui-resources; do
           git clone -q --depth 1 --branch "$BRANCH" "https://github.com/$OWNER/$dep" "$dep" 2>/dev/null \
             || git clone -q --depth 1 --branch "$BRANCH" "https://github.com/pyri-project/$dep" "$dep" 2>/dev/null \
             || git clone -q --depth 1 "https://github.com/pyri-project/$dep" "$dep"
@@ -36,7 +36,7 @@ jobs:
         done
     - name: Install
       shell: bash
-      run: python -m pip install ./pyri-common "./pyri-cli[test]" pytest
+      run: python -m pip install ./pyri-common ./pyri-webui-resources "./pyri-cli[test]" pytest
     - name: Import all modules
       shell: bash
       working-directory: pyri-cli
